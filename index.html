@@ -218,9 +218,23 @@
         .rb-diagram text {
             font-family: "Inter", -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
         }
-        .rb-diagram .node-label { font-size: 14px; font-weight: 650; letter-spacing: 0; }
+        .rb-diagram .node-label { font-size: 14px; font-weight: 650; letter-spacing: -0.005em; fill: var(--ink); }
         .rb-diagram .center-label { font-size: 18px; font-weight: 750; letter-spacing: -0.01em; }
         .rb-diagram .center-sublabel { font-size: 10.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+        /* Diagram surfaces follow the page design system and adapt to dark mode */
+        .rb-diagram .rb-panel { stroke: var(--line); }
+        .rb-diagram .rb-box { fill: var(--card); stroke: var(--line); }
+        .rb-diagram .rb-link { stroke: var(--muted); stroke-opacity: 0.55; }
+        .rb-diagram .rb-accent-blue   { fill: var(--blue); }
+        .rb-diagram .rb-accent-purple { fill: var(--purple); }
+        .rb-diagram .rb-accent-orange { fill: var(--orange); }
+        .rb-diagram .rb-accent-teal   { fill: var(--teal); }
+        .rb-diagram .rb-accent-rose   { fill: var(--rose); }
+        .rb-diagram .rb-accent-slate  { fill: var(--slate); }
+        .rb-diagram .rb-bg-a { stop-color: var(--blue-light); stop-opacity: 0.55; }
+        .rb-diagram .rb-bg-b { stop-color: var(--purple-light); stop-opacity: 0.55; }
+        .rb-diagram .rb-hub-a { stop-color: var(--blue); }
+        .rb-diagram .rb-hub-b { stop-color: var(--purple); }
         .card .chips {
             position: relative; z-index: 2;
             display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px;
@@ -475,42 +489,48 @@
                 <svg class="rb-diagram" viewBox="0 0 420 320" role="img" aria-label="RecBench product suite with sub-projects FuxiCTR, SeqCTR, LongCTR, MMCTR, BARS, and MALLOC">
                     <title>RecBench ecosystem map</title>
                     <defs>
-                        <linearGradient id="rb-bg" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0" stop-color="#f8fafc"/>
-                            <stop offset="1" stop-color="#eef2ff"/>
+                        <linearGradient id="rb-bg" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0" class="rb-bg-a"/>
+                            <stop offset="1" class="rb-bg-b"/>
                         </linearGradient>
                         <linearGradient id="rb-center" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0" stop-color="#4f46e5"/>
-                            <stop offset="1" stop-color="#7c3aed"/>
+                            <stop offset="0" class="rb-hub-a"/>
+                            <stop offset="1" class="rb-hub-b"/>
                         </linearGradient>
+                        <filter id="rb-shadow-xs">
+                            <feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#0f172a" flood-opacity="0.06"/>
+                        </filter>
+                        <filter id="rb-shadow-hub" x="-10%" y="-25%" width="120%" height="160%">
+                            <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#2563eb" flood-opacity="0.4"/>
+                        </filter>
                     </defs>
-                    <rect x="4" y="4" width="412" height="312" rx="24" fill="url(#rb-bg)" stroke="#e2e8f0"/>
+                    <rect class="rb-panel" x="4" y="4" width="412" height="312" rx="20" fill="url(#rb-bg)"/>
                     <g>
-                        <rect x="105" y="24" width="210" height="72" rx="18" fill="url(#rb-center)"/>
+                        <rect x="105" y="24" width="210" height="72" rx="16" fill="url(#rb-center)" filter="url(#rb-shadow-hub)"/>
                         <text class="center-label" x="210" y="50" text-anchor="middle" dominant-baseline="central" fill="#ffffff">RecBench</text>
                         <text class="center-sublabel" x="210" y="76" text-anchor="middle" dominant-baseline="central" fill="#dbeafe">Open benchmark suite</text>
                     </g>
-                    <path d="M210 96 V128" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
-                    <rect x="24" y="128" width="372" height="184" rx="20" fill="#ffffff" fill-opacity="0.96" stroke="#e2e8f0"/>
+                    <path class="rb-link" d="M210 96 V128" stroke-width="2" stroke-linecap="round"/>
+                    <rect class="rb-box" x="24" y="128" width="372" height="184" rx="16" fill-opacity="0.96"/>
                     <g class="rb-nodes">
-                        <rect x="42" y="138" width="170" height="50" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
-                        <rect x="42" y="138" width="4" height="50" rx="2" fill="#4f46e5"/>
-                        <text class="node-label" x="127" y="163" text-anchor="middle" dominant-baseline="central" fill="#312e81">FuxiCTR</text>
-                        <rect x="222" y="138" width="170" height="50" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
-                        <rect x="222" y="138" width="4" height="50" rx="2" fill="#7c3aed"/>
-                        <text class="node-label" x="307" y="163" text-anchor="middle" dominant-baseline="central" fill="#4c1d95">SeqCTR</text>
-                        <rect x="42" y="194" width="170" height="50" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
-                        <rect x="42" y="194" width="4" height="50" rx="2" fill="#0ea5e9"/>
-                        <text class="node-label" x="127" y="219" text-anchor="middle" dominant-baseline="central" fill="#0c4a6e">LongCTR</text>
-                        <rect x="222" y="194" width="170" height="50" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
-                        <rect x="222" y="194" width="4" height="50" rx="2" fill="#f59e0b"/>
-                        <text class="node-label" x="307" y="219" text-anchor="middle" dominant-baseline="central" fill="#78350f">MMCTR</text>
-                        <rect x="42" y="250" width="170" height="50" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
-                        <rect x="42" y="250" width="4" height="50" rx="2" fill="#ef4444"/>
-                        <text class="node-label" x="127" y="275" text-anchor="middle" dominant-baseline="central" fill="#7f1d1d">BARS</text>
-                        <rect x="222" y="250" width="170" height="50" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
-                        <rect x="222" y="250" width="4" height="50" rx="2" fill="#64748b"/>
-                        <text class="node-label" x="307" y="275" text-anchor="middle" dominant-baseline="central" fill="#334155">MALLOC</text>
+                        <rect class="rb-box" x="39" y="138" width="166" height="48" rx="12" filter="url(#rb-shadow-xs)"/>
+                        <rect class="rb-accent-blue" x="39" y="138" width="4" height="48" rx="2"/>
+                        <text class="node-label" x="122" y="162" text-anchor="middle" dominant-baseline="central">FuxiCTR</text>
+                        <rect class="rb-box" x="215" y="138" width="166" height="48" rx="12" filter="url(#rb-shadow-xs)"/>
+                        <rect class="rb-accent-teal" x="215" y="138" width="4" height="48" rx="2"/>
+                        <text class="node-label" x="298" y="162" text-anchor="middle" dominant-baseline="central">SeqCTR</text>
+                        <rect class="rb-box" x="39" y="196" width="166" height="48" rx="12" filter="url(#rb-shadow-xs)"/>
+                        <rect class="rb-accent-purple" x="39" y="196" width="4" height="48" rx="2"/>
+                        <text class="node-label" x="122" y="220" text-anchor="middle" dominant-baseline="central">LongCTR</text>
+                        <rect class="rb-box" x="215" y="196" width="166" height="48" rx="12" filter="url(#rb-shadow-xs)"/>
+                        <rect class="rb-accent-orange" x="215" y="196" width="4" height="48" rx="2"/>
+                        <text class="node-label" x="298" y="220" text-anchor="middle" dominant-baseline="central">MMCTR</text>
+                        <rect class="rb-box" x="39" y="254" width="166" height="48" rx="12" filter="url(#rb-shadow-xs)"/>
+                        <rect class="rb-accent-rose" x="39" y="254" width="4" height="48" rx="2"/>
+                        <text class="node-label" x="122" y="278" text-anchor="middle" dominant-baseline="central">BARS</text>
+                        <rect class="rb-box" x="215" y="254" width="166" height="48" rx="12" filter="url(#rb-shadow-xs)"/>
+                        <rect class="rb-accent-slate" x="215" y="254" width="4" height="48" rx="2"/>
+                        <text class="node-label" x="298" y="278" text-anchor="middle" dominant-baseline="central">MALLOC</text>
                     </g>
                 </svg>
             </div>
